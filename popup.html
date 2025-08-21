@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>M3U8 Sniffer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>M3U8 Sniffer</h1>
+      <button id="toggleCapture" title="Enable/Disable capture">⏸</button>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="refresh">Refresh</button>
+        <button id="copyAll">Copy</button>
+        <button id="exportAll">Export</button>
+        <button id="clearAll">Clear</button>
+      </div>
+
+      <ul id="list" class="list"></ul>
+      <div id="empty" class="empty">No links captured yet.</div>
+    </main>
+
+    <footer>
+      <small>Per-tab capture. Works for cross-origin iframes.</small>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

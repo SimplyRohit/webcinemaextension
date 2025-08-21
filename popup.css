@@ -1,0 +1,84 @@
+body {
+  font: 14px/1.35 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: 0;
+  min-width: 360px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #111;
+  color: #fff;
+}
+h1 {
+  font-size: 16px;
+  margin: 0;
+}
+#toggleCapture {
+  background: #444;
+  color: #fff;
+  border: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#toggleCapture.active {
+  background: #2e7d32;
+} /* green when capturing */
+main {
+  padding: 10px;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.controls button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  background: #fafafa;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  overflow: auto;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.url {
+  word-break: break-all;
+}
+.item button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+.empty {
+  color: #666;
+  padding: 12px;
+  text-align: center;
+}
+footer {
+  padding: 6px 10px;
+  border-top: 1px solid #eee;
+  color: #666;
+}
