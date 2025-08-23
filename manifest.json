@@ -1,34 +1,37 @@
 {
   "manifest_version": 2,
-  "name": "webcinema Sniffer",
-  "version": "1.0.0",
-  "description": "Capture .m3u8 / .mpd URLs from any page (including cross-origin iframes), per tab.",
+  "name": "WebCinema Stream Sniffer",
+  "version": "2.3.0",
+  "description": "Capture .m3u8/.mpd and common media stream URLs per tab. Modern UI, auto-refresh, robust logic.",
   "permissions": [
     "webRequest",
     "webRequestBlocking",
     "tabs",
     "storage",
+    "alarms",
+    "downloads",
     "<all_urls>"
   ],
+  "optional_permissions": ["webRequestBlocking"],
   "background": {
     "scripts": ["background.js"],
     "persistent": true
   },
   "browser_action": {
-    "default_title": "webcinema Sniffer",
+    "default_title": "WebCinema Sniffer",
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/icon-16.png",
-      "32": "icons/icon-32.png",
-      "48": "icons/icon-48.png",
-      "128": "icons/icon-128.png"
+      "16": "icons/icon.png",
+      "32": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
     }
   },
   "icons": {
-    "16": "icons/icon-16.png",
-    "32": "icons/icon-32.png",
-    "48": "icons/icon-48.png",
-    "128": "icons/icon-128.png"
+    "16": "icons/icon.png",
+    "32": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
   },
   "applications": {
     "gecko": {

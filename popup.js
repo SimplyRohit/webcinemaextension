@@ -30,7 +30,11 @@ function render(links) {
     const openBtn = document.createElement("button");
     openBtn.textContent = "Open";
     openBtn.addEventListener("click", async () => {
-      await bgMessage({ type: "OPEN_LINK", url });
+      const randomId = Math.random().toString(36).substring(2, 12); // random string
+      const targetUrl = `https://webcinema.vercel.app/watchparty/${randomId}?wpurl=${encodeURIComponent(
+        url
+      )}&method=player`;
+      await bgMessage({ type: "OPEN_LINK", url: targetUrl });
     });
 
     const copyBtn = document.createElement("button");
