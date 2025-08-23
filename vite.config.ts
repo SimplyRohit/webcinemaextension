@@ -10,7 +10,7 @@ export default defineConfig({
     viteStaticCopy({
       targets: [
         {
-          src: "public",
+          src: ["src/manifest.json", "src/icon.png"],
           dest: ".",
         },
       ],

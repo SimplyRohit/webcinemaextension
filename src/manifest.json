@@ -12,26 +12,15 @@
     "downloads",
     "<all_urls>"
   ],
-  "optional_permissions": ["webRequestBlocking"],
   "background": {
-    "scripts": ["background.js"],
-    "persistent": true
+    "scripts": ["background.js"]
   },
   "browser_action": {
-    "default_title": "WebCinema Sniffer",
+    "default_title": "Webcinema sniffer",
     "default_popup": "index.html",
-    "default_icon": {
-      "16": "icon.png",
-      "32": "icon.png",
-      "48": "icon.png"
-    }
+    "default_icon": "icon.png"
   },
-  "icons": {
-    "16": "icons/icon.png",
-    "32": "icons/icon.png",
-    "48": "icons/icon.png",
-    "128": "icons/icon.png"
-  },
+  "icons": "icon.png",
   "applications": {
     "gecko": {
       "id": "webcinema-sniffer@yourdomain.example",

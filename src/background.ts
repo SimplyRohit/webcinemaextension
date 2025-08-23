@@ -1,5 +1,3 @@
-import browser from "webextension-polyfill";
-
 const FILTER_EXTENSIONS = [".m3u8", ".mpd"]; // extend if you like
 const linksByTab: Map<number, Set<string>> = new Map(); // tabId -> Set<string>
 const captureEnabledByTab: Map<number, boolean> = new Map(); // tabId -> boolean (default true)
@@ -87,20 +85,20 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
 
   switch (msg.type) {
     case "GET_LINKS": {
-      ensureTab(tabId);
-      const links = Array.from(linksByTab.get(tabId)!);
-      return { links, capturing: captureEnabledByTab.get(tabId) === true };
+      ensureTab(tabId!);
+      const links = Array.from(linksByTab.get(tabId!)!);
+      return { links, capturing: captureEnabledByTab.get(tabId!) === true };
     }
 
     case "CLEAR_LINKS": {
-      clearLinks(tabId);
+      clearLinks(tabId!);
       return { ok: true };
     }
 
     case "TOGGLE_CAPTURE": {
-      ensureTab(tabId);
-      const current = captureEnabledByTab.get(tabId);
-      captureEnabledByTab.set(tabId, !current);
+      ensureTab(tabId!);
+      const current = captureEnabledByTab.get(tabId!);
+      captureEnabledByTab.set(tabId!, !current);
       return { capturing: !current };
     }
 
@@ -110,8 +108,8 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
     }
 
     case "EXPORT_LINKS": {
-      ensureTab(tabId);
-      const links = Array.from(linksByTab.get(tabId)!);
+      ensureTab(tabId!);
+      const links = Array.from(linksByTab.get(tabId!)!);
       const blob = new Blob([links.join("\n") + "\n"], { type: "text/plain" });
       const url = URL.createObjectURL(blob);
       // Return an object URL; popup will trigger the download
