@@ -19,12 +19,11 @@
   },
   "browser_action": {
     "default_title": "WebCinema Sniffer",
-    "default_popup": "popup.html",
+    "default_popup": "index.html",
     "default_icon": {
-      "16": "icons/icon.png",
-      "32": "icons/icon.png",
-      "48": "icons/icon.png",
-      "128": "icons/icon.png"
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png"
     }
   },
   "icons": {

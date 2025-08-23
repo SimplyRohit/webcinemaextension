@@ -1,33 +1,27 @@
-/* 
-  Firefox background script (Manifest V2)
-  - Captures .m3u8 / .mpd from all frames (main + iframes)
-  - Stores per-tab
-  - Handles redirects so final resolved URLs are also captured
-  - Exposes messaging API for popup (get/clear/export/open/capture toggle)
-*/
+import browser from "webextension-polyfill";
 
 const FILTER_EXTENSIONS = [".m3u8", ".mpd"]; // extend if you like
-const linksByTab = new Map(); // tabId -> Set<string>
-const captureEnabledByTab = new Map(); // tabId -> boolean (default true)
+const linksByTab: Map<number, Set<string>> = new Map(); // tabId -> Set<string>
+const captureEnabledByTab: Map<number, boolean> = new Map(); // tabId -> boolean (default true)
 
 /** Ensure per-tab structures exist */
-function ensureTab(tabId) {
+function ensureTab(tabId: number) {
   if (!linksByTab.has(tabId)) linksByTab.set(tabId, new Set());
   if (!captureEnabledByTab.has(tabId)) captureEnabledByTab.set(tabId, true);
 }
 
 /** Returns true if URL matches our interest */
-function isTargetUrl(url) {
+function isTargetUrl(url: string): boolean {
   const lower = url.toLowerCase();
   return FILTER_EXTENSIONS.some((ext) => lower.includes(ext));
 }
 
 /** Add link to a tab store */
-function addLink(tabId, url) {
+function addLink(tabId: number, url: string) {
   if (typeof tabId !== "number") return;
   ensureTab(tabId);
   if (!captureEnabledByTab.get(tabId)) return; // respect toggle
-  const set = linksByTab.get(tabId);
+  const set = linksByTab.get(tabId)!;
   set.add(url);
   // Persist a light snapshot for popup reloads
   browser.storage.local
@@ -36,7 +30,7 @@ function addLink(tabId, url) {
 }
 
 /** Clear links for a tab */
-function clearLinks(tabId) {
+function clearLinks(tabId: number) {
   linksByTab.set(tabId, new Set());
   browser.storage.local.remove(`tab_${tabId}`).catch(() => {});
 }
@@ -84,6 +78,7 @@ browser.tabs.onUpdated.addListener((tabId, changeInfo, _tab) => {
 });
 
 /** Messaging API for popup */
+// @ts-ignore
 browser.runtime.onMessage.addListener(async (msg, sender) => {
   if (!msg || !msg.type) return;
 
@@ -93,7 +88,7 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
   switch (msg.type) {
     case "GET_LINKS": {
       ensureTab(tabId);
-      const links = Array.from(linksByTab.get(tabId));
+      const links = Array.from(linksByTab.get(tabId)!);
       return { links, capturing: captureEnabledByTab.get(tabId) === true };
     }
 
@@ -116,7 +111,7 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
 
     case "EXPORT_LINKS": {
       ensureTab(tabId);
-      const links = Array.from(linksByTab.get(tabId));
+      const links = Array.from(linksByTab.get(tabId)!);
       const blob = new Blob([links.join("\n") + "\n"], { type: "text/plain" });
       const url = URL.createObjectURL(blob);
       // Return an object URL; popup will trigger the download
